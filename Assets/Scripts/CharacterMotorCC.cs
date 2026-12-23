@@ -168,12 +168,11 @@ public sealed class CharacterMotorCC : MonoBehaviour
         if (_cc != null) _cc.enabled = wasEnabled;
     }
 
-    public Vector3 ChooseSpawnPosition()
+    public Vector3 ChooseSpawnPosition(ulong ownerClientId)
     {
-        Debug.Log(spawnPoints.Length);
         if (spawnPoints != null && spawnPoints.Length > 0)
         {
-            int index = Random.Range(0, spawnPoints.Length);
+            int index = (int)(ownerClientId % (ulong)spawnPoints.Length);
             return spawnPoints[index].position;
         }
 

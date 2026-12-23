@@ -167,7 +167,7 @@ public sealed class NetPredictedController : NetworkBehaviour
         // Spawn autoritativo
         if (IsServer)
         {
-            Vector3 spawnPos = _motor.ChooseSpawnPosition();
+            Vector3 spawnPos = _motor.ChooseSpawnPosition(OwnerClientId);
             _motor.Teleport(spawnPos);
 
             BroadcastSnapshotClientRpc(new Snapshot
