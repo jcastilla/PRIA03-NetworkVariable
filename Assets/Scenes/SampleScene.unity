@@ -630,7 +630,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Multiplayer.Tools.NetworkSimulator.Runtime::Unity.Multiplayer.Tools.NetworkSimulator.Runtime.NetworkSimulator
   m_PresetAsset: {fileID: 0}
   m_PresetReference:
-    rid: 5004989442955411786
+    rid: 5004989442955411792
   m_Scenario:
     rid: -2
   m_IsScenarioSettingsFolded: 0
@@ -640,7 +640,7 @@ MonoBehaviour:
     RefIds:
     - rid: -2
       type: {class: , ns: , asm: }
-    - rid: 5004989442955411786
+    - rid: 5004989442955411792
       type: {class: NetworkSimulatorPreset, ns: Unity.Multiplayer.Tools.NetworkSimulator.Runtime, asm: Unity.Multiplayer.Tools.NetworkSimulator.Runtime}
       data:
         <Name>k__BackingField: None
@@ -1384,7 +1384,7 @@ MonoBehaviour:
   NetworkConfig:
     ProtocolVersion: 0
     NetworkTransport: {fileID: 1973209227}
-    PlayerPrefab: {fileID: 1988335511686995892, guid: 51d3f5a0fa3dc4df38cca5fb0eab8440, type: 3}
+    PlayerPrefab: {fileID: 4578928229200780723, guid: 472b52390a7cb4b7fb80ccf10bfbf9ed, type: 3}
     Prefabs:
       NetworkPrefabsLists:
       - {fileID: 11400000, guid: f450f04cb1dfc4db6b0f56330bf03092, type: 2}
