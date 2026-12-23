@@ -12,6 +12,7 @@ public class PlayerStats : NetworkBehaviour
     // Está serializado para permitir asignación manual si el prefab lo requiere,
     // pero en Awake se intenta autodescubrir con GetComponentInChildren.
     [SerializeField] private TMP_Text healthText;
+    private Renderer render;
 
     // NetworkVariable: estado autoritativo replicado.
     // Everyone puede leer (todos los clientes ven la vida).
@@ -35,6 +36,7 @@ public class PlayerStats : NetworkBehaviour
         // En producción conviene evitar ambigüedad si hay varios textos:
         // se puede buscar por nombre o asignar explícitamente en Inspector.
         healthText = GetComponentInChildren<TMP_Text>();
+        render = GetComponent<Renderer>();
     }
 
     public override void OnNetworkSpawn()
@@ -48,10 +50,12 @@ public class PlayerStats : NetworkBehaviour
         ServerSetHealth(health.Value);
 
         // Personalización visual no autoritativa:
-        // si no soy el owner, pongo el texto en gris para distinguir mi jugador del resto.
+        // si no soy el owner, pongo el texto en rojo para distinguir mi jugador del resto.
         // Esto es puramente local y no necesita sincronización.
         if (!IsOwner && healthText != null)
-            healthText.color = Color.gray;
+            healthText.color = Color.red;
+        else
+            healthText.color = Color.green;
 
         // Suscripción al evento de cambio de la NetworkVariable.
         // Esto permite que cualquier cambio (hecho en servidor) se refleje automáticamente en clientes.
@@ -60,6 +64,8 @@ public class PlayerStats : NetworkBehaviour
         // Inicialización del UI con el valor actual.
         // Es importante porque OnValueChanged no se dispara “por existir”, solo cuando cambia.
         UpdateText(health.Value);
+
+        ChangeColorRandomRpc();
     }
 
     private void OnHealthChanged(int oldValue, int newValue)
@@ -103,5 +109,19 @@ public class PlayerStats : NetworkBehaviour
         // No hay lógica de red aquí, solo presentación.
         if (healthText != null)
             healthText.text = value.ToString();
+    }
+
+     [Rpc(SendTo.Server)]
+    public void ChangeColorRandomRpc()
+    {
+        Color randomColor = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
+        ApplyRandomColorClientRpc(randomColor.r, randomColor.g, randomColor.b);
+    }
+
+    [Rpc(SendTo.ClientsAndHost)]
+    private void ApplyRandomColorClientRpc(float r, float g, float b)
+    {
+        if (render != null)
+            render.material.color = new Color(r, g, b);
     }
 }
