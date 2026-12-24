@@ -34,7 +34,7 @@ Los controles están definidos en `Assets/InputSystem_Actions.inputactions`.
 - **Movimiento:** `NetPredictedController` envía comandos de movimiento y salto, predice el movimiento del jugador propietario y reconcilia su posición con snapshots del servidor. `CharacterMotorCC` realiza la simulación del movimiento.
 - **Ataque:** `Attack` envía la solicitud al servidor. Este busca jugadores cercanos, resta 10 puntos de vida y aplica un empujón. El ataque tiene un cooldown configurable en el Inspector.
 - **Vida:** `PlayerStats` mantiene la vida como una `NetworkVariable<int>` legible por todos y modificable por el servidor. Empieza en 100; cuando llega a 0, el código actual la restablece a 100.
-- **Cronómetro:** `MatchTimer` muestra `NetworkManager.ServerTime.Time` como minutos y segundos. Este tiempo está sincronizado por Netcode y cuenta desde el inicio de la sesión de red.
+- **Cronómetro:** `MatchTimer` obtiene `NetworkManager.ServerTime.Time` y lo convierte a formato `MM:SS`. Solo actualiza el texto mientras el `NetworkManager` está escuchando; al iniciar el componente muestra `00:00` hasta que comienza una sesión. Netcode sincroniza el reloj del servidor con cada participante.
 
 ## 🧩 Scripts principales
 
@@ -52,10 +52,12 @@ Los controles están definidos en `Assets/InputSystem_Actions.inputactions`.
 
 - En `NetworkManager`, comprueba el prefab de jugador y el transporte configurado.
 - En `SimpleNetUI`, asigna los botones de **Host** y **Client** y el texto de estado.
-- En `MatchTimer`, asigna el texto TMP al campo **Time Text**.
+- En `MatchTimer`, asigna el texto TMP al campo **Time Text**. El componente convierte los segundos transcurridos a `minutos:segundos` y elimina los decimales.
 - En el prefab de jugador, revisa que estén configurados `NetworkObject`, `PlayerInput`, `CharacterMotorCC` y `NetPredictedController`.
 - Si cambias los puntos de aparición, actualiza el array `points` del componente `SpawnPoints`.
 
 ## ⏱️ Nota sobre el cronómetro
 
-El cronómetro actual muestra el tiempo de sesión de Netcode. No se reinicia automáticamente cuando empieza una ronda o se une un cliente; un cliente que entra tarde ve el tiempo de sesión que ya ha transcurrido.
+El cronómetro actual muestra el tiempo de la sesión de red obtenido desde `ServerTime.Time`. No se reinicia automáticamente al empezar una ronda, morir un jugador, ganar una partida o expulsar a un cliente.
+
+Al desconectar el host o detener la sesión de red, el texto deja de actualizarse. Si se une un cliente tarde, Netcode le sincroniza el tiempo del servidor y mostrará el tiempo que ya ha transcurrido, no el tiempo desde que él se conectó.
