@@ -15,6 +15,8 @@ public class Attack : NetworkBehaviour
     [Tooltip("Tiempo entre ataques.")]
     [SerializeField] private float cooldown = 0.5f;
 
+    [SerializeField] private int damage = 10;
+
     private float lastAttackTime;
     private CharacterMotorCC _cm;
 
@@ -53,7 +55,7 @@ public class Attack : NetworkBehaviour
 
             Vector3 dir = (motor.transform.position - pos).normalized;
 
-            int newHealth = stats.Health - 10;
+            int newHealth = stats.Health - damage;
             stats.ServerSetHealth(newHealth);
 
             if (newHealth <= 0)
