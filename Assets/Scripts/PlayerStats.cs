@@ -64,8 +64,6 @@ public class PlayerStats : NetworkBehaviour
         // Inicialización del UI con el valor actual.
         // Es importante porque OnValueChanged no se dispara “por existir”, solo cuando cambia.
         UpdateText(health.Value);
-
-        ChangeColorRandomRpc();
     }
 
     private void OnHealthChanged(int oldValue, int newValue)
@@ -109,19 +107,5 @@ public class PlayerStats : NetworkBehaviour
         // No hay lógica de red aquí, solo presentación.
         if (healthText != null)
             healthText.text = value.ToString();
-    }
-
-     [Rpc(SendTo.Server)]
-    public void ChangeColorRandomRpc()
-    {
-        Color randomColor = new Color(UnityEngine.Random.value, UnityEngine.Random.value, UnityEngine.Random.value);
-        ApplyRandomColorClientRpc(randomColor.r, randomColor.g, randomColor.b);
-    }
-
-    [Rpc(SendTo.ClientsAndHost)]
-    private void ApplyRandomColorClientRpc(float r, float g, float b)
-    {
-        if (render != null)
-            render.material.color = new Color(r, g, b);
     }
 }
